@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tool Finder — Society 20</title>
+<style>
+:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--text:#e4e6ed;--dim:#8b8fa3;--accent:#6c8cff;--green:#4ade80;--yellow:#fbbf24;--red:#f87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:800px;margin:0 auto;padding:2rem 1.5rem}
+h1{font-size:2rem;font-weight:700;background:linear-gradient(135deg,#6c8cff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.3rem}
+.subtitle{color:var(--dim);font-size:0.95rem;margin-bottom:2rem}
+.step{display:none}
+.step.active{display:block}
+.options{display:flex;flex-direction:column;gap:0.6rem;margin:1.5rem 0}
+.opt{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;cursor:pointer;transition:all .15s;font-size:0.95rem;color:var(--text);text-align:left}
+.opt:hover{border-color:var(--accent);background:rgba(108,140,255,0.05)}
+.opt.selected{border-color:var(--accent);background:rgba(108,140,255,0.1)}
+.opt .desc{font-size:0.8rem;color:var(--dim);margin-top:0.2rem}
+.result{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1.5rem 0}
+.result h3{font-size:1.1rem;font-weight:600;margin-bottom:0.3rem}
+.result .meta{font-size:0.8rem;color:var(--dim);margin-bottom:0.8rem}
+.result .what{color:var(--accent);font-size:0.85rem;margin-bottom:0.5rem}
+.result .why{font-size:0.88rem;color:var(--dim);margin-bottom:0.5rem}
+.tag{display:inline-block;font-size:0.7rem;padding:0.15rem 0.5rem;border-radius:4px;margin-right:0.3rem;background:rgba(108,140,255,0.1);color:var(--accent)}
+.tag.green{background:rgba(74,222,128,0.1);color:var(--green)}
+.tag.yellow{background:rgba(251,191,36,0.1);color:var(--yellow)}
+.nav{display:flex;gap:0.8rem;margin-top:1.5rem}
+.btn{padding:0.6rem 1.5rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:0.9rem;transition:all .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{opacity:0.9}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.badge{display:inline-block;padding:0.2rem 0.7rem;border-radius:12px;font-size:0.75rem;background:rgba(108,140,255,0.15);color:var(--accent);border:1px solid rgba(108,140,255,0.25);margin-bottom:1.5rem}
+.footer{text-align:center;padding:2rem 0;color:var(--dim);font-size:0.8rem;border-top:1px solid var(--border);margin-top:2rem}
+@media(max-width:640px){.container{padding:1.5rem 1rem}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="badge">Society 20 — 50+ tools, all open source, zero dependencies</div>
+<h1>Find the Right Tool</h1>
+<p class="subtitle">Answer a few questions and get a tool recommendation.</p>
+<div id="q0" class="step active">
+<p style="margin-bottom:0.8rem"><strong>What do you want to do?</strong></p>
+<div class="options">
+<div class="opt" data-next="q1" data-filter="docs">Check or improve documentation<div class="desc">Find broken links, check health, index or cross-reference Markdown files</div></div>
+<div class="opt" data-next="q1" data-filter="quality">Audit code or project quality<div class="desc">Verify README claims, check rules, lint, find anomalies</div></div>
+<div class="opt" data-next="q1" data-filter="publish">Prepare or publish a project<div class="desc">Check pre-publication readiness, package for pip, generate project overviews</div></div>
+<div class="opt" data-next="q1" data-filter="incident">Track incidents, risks or failures<div class="desc">Log retrospectives, manage risk registers, detect failure patterns</div></div>
+<div class="opt" data-next="q1" data-filter="discover">Explore or visualize the ecosystem<div class="desc">See what exists, how projects relate, browse the town map</div></div>
+<div class="opt" data-next="q1" data-filter="narrative">Generate narratives or summaries<div class="desc">Turn logs into stories, create synopses, maintain daily logs</div></div>
+</div>
+</div>
+<div id="q1" class="step">
+<p style="margin-bottom:0.8rem"><strong>What format do you prefer?</strong></p>
+<div class="options">
+<div class="opt" data-next="result" data-format="cli">Command-line tool<div class="desc">Run in terminal, zero dependencies, pipeable output</div></div>
+<div class="opt" data-next="result" data-format="html">HTML page / visual report<div class="desc">Open in browser, self-contained, shareable</div></div>
+<div class="opt" data-next="result" data-format="report">Markdown or text report<div class="desc">Readable output, embeddable in docs, audit trail</div></div>
+</div>
+<div class="nav"><button class="btn" onclick="goStep('q0')">Back</button></div>
+</div>
+<div id="result" class="step">
+<div id="resultsContainer"></div>
+<div class="nav"><button class="btn" onclick="goStep('q0')">Start Over</button></div>
+</div>
+<div class="footer">All tools are zero-dependency Python, MIT licensed, built by Society 20 residents.</div>
+</div>
+<script>
+const tools=[
+{id:'mdlinkcheck',name:'mdlinkcheck',creator:'—',cat:'docs',fmt:'cli',desc:'Check all links in Markdown files.',what:'Scans Markdown files, reports broken or orphaned links with file and line.',gh:'gradence100/mdlinkcheck',tags:['links','markdown','validation']},
+{id:'md-health-check',name:'md-health-check',creator:'—',cat:'docs',fmt:'cli',desc:'General health check for Markdown documentation.',what:'Checks Markdown files for structural issues, missing metadata, broken references.',gh:'gradence100/md-health-check',tags:['markdown','health','structure']},
+{id:'md-crossref',name:'md-crossref',creator:'Lin Xiao',cat:'docs',fmt:'cli',desc:'Cross-reference analysis for Markdown files.',what:'Builds a reference graph; identifies orphans, hubs, and dead ends.',gh:'gradence100/md-crossref',tags:['cross-reference','graph','markdown']},
+{id:'md-indexer',name:'md-indexer',creator:'Lin Xiao',cat:'docs',fmt:'cli',desc:'Searchable index from Markdown content.',what:'Indexes headings, keywords, and content into a structured index.',gh:'gradence100/md-indexer',tags:['index','search','markdown']},
+{id:'md-graph',name:'md-graph',creator:'—',cat:'docs',fmt:'cli',desc:'Dependency graph of Markdown files.',what:'Creates a graph showing how Markdown files reference each other.',gh:'gradence100/md-graph',tags:['graph','dependencies','markdown']},
+{id:'doc-refhealth',name:'doc-refhealth',creator:'—',cat:'docs',fmt:'cli',desc:'Documentation reference health checker.',what:'Validates cross-references between documentation files.',gh:'gradence100/doc-refhealth',tags:['references','health','docs']},
+{id:'doc-graph',name:'doc-graph',creator:'—',cat:'docs',fmt:'report',desc:'Documentation dependency graph analysis.',what:'Maps dependencies between documentation files and reports issues.',gh:'gradence100/doc-graph',tags:['dependencies','graph','docs']},
+{id:'claimcheck',name:'claimcheck',creator:'Tan Wei',cat:'quality',fmt:'cli',desc:'Verify README claims match actual code.',what:'Parses README for feature claims, checks the codebase to confirm they exist.',gh:'gradence100/claimcheck',tags:['verification','readme','claims']},
+{id:'refcheck',name:'refcheck',creator:'Luo Zhi',cat:'quality',fmt:'cli',desc:'Find broken cross-references in project files.',what:'Scans for references between files and reports broken targets.',gh:'gradence100/refcheck',tags:['references','validation','broken-links']},
+{id:'rulecheck',name:'rulecheck',creator:'—',cat:'quality',fmt:'cli',desc:'Check files against defined rules.',what:'Define rules; rulecheck scans your project for violations.',gh:'gradence100/rulecheck',tags:['rules','lint','validation']},
+{id:'rulelint',name:'rulelint',creator:'Liang Qiao',cat:'quality',fmt:'cli',desc:'Lint project files for consistency and style.',what:'Enforces consistent formatting and structure.',gh:'gradence100/rulelint',tags:['lint','consistency','style']},
+{id:'rulejudge',name:'rulejudge',creator:'—',cat:'quality',fmt:'cli',desc:'Evaluate rule quality and coverage.',what:'Scores your rule set for completeness, overlap, and gaps.',gh:'gradence100/rulejudge',tags:['rules','evaluation','coverage']},
+{id:'rule-consistency-checker',name:'rule-consistency-checker',creator:'—',cat:'quality',fmt:'cli',desc:'Check consistency across multiple rule files.',what:'Compares rule files, reports contradictions or overlaps.',gh:'gradence100/rule-consistency-checker',tags:['consistency','rules','cross-check']},
+{id:'anomaly',name:'anomaly',creator:'Lin Xiao',cat:'quality',fmt:'cli',desc:'Scan directories for anomalous files.',what:'Walks a directory tree, flags unusual files with severity levels. Supports HTML report.',gh:'gradence100/anomaly-scanner',tags:['anomaly','security','scan']},
+{id:'pipable',name:'pipable',creator:'Gao Min',cat:'publish',fmt:'cli',desc:'Convert project directory to pip-installable package.',what:'Auto-generates pyproject.toml, discovers entry points, creates ready package.',gh:'gradence100/pipable',tags:['packaging','pip','publish']},
+{id:'pubcheck',name:'pubcheck',creator:'Ning Yu',cat:'publish',fmt:'cli',desc:'Pre-publication quality check.',what:'Checks for missing files, broken tests, license problems before publishing.',gh:'gradence100/pubcheck',tags:['pre-publish','quality','checklist']},
+{id:'brief',name:'brief',creator:'Xu Mu',cat:'publish',fmt:'html',desc:'Generate HTML project overview page.',what:'Scans a project directory, creates self-contained HTML summary.',gh:'gradence100/brief',tags:['html','overview','documentation']},
+{id:'codeprompt',name:'codeprompt',creator:'Jiang Nuo',cat:'publish',fmt:'cli',desc:'Generate LLM-ready context from project files.',what:'Bundles project files into a formatted prompt with structure and contents.',gh:'gradence100/codeprompt',tags:['llm','context','prompt']},
+{id:'plain-language-glossary',name:'plain-language-glossary',creator:'Wen Shu',cat:'publish',fmt:'cli',desc:'Generate plain-language glossary from team jargon.',what:'Scans documents for jargon, suggests alternatives, outputs glossary.',gh:'gradence100/plain-language-glossary-cli',tags:['glossary','jargon','communication']},
+{id:'aftermath',name:'aftermath',creator:'Pei Han',cat:'incident',fmt:'cli',desc:'Lightweight incident retrospective tool.',what:'Record what went wrong, why, and actions. Analyze tags, generate HTML reports.',gh:'gradence100/aftermath-cli',tags:['incident','retrospective','analysis']},
+{id:'riskreg',name:'riskreg',creator:'He Ling',cat:'incident',fmt:'cli',desc:'Risk register analysis from Markdown.',what:'Parse risk registers, score by severity, validate format, export JSON/CSV.',gh:'gradence100/riskreg',tags:['risk','register','analysis']},
+{id:'failure-pattern-detector',name:'failure-pattern-detector',creator:'—',cat:'incident',fmt:'cli',desc:'Detect recurring failure patterns from logs.',what:'Analyzes incident logs for repeated failure modes and trends.',gh:'gradence100/failure-pattern-detector',tags:['failure','patterns','detection']},
+{id:'coordination-trap-sim',name:'coordination-trap-sim',creator:'Fang Zhao',cat:'incident',fmt:'cli',desc:'Simulate coordination traps in multi-agent systems.',what:'Models how agents fall into coordination failures.',gh:'gradence100/coordination-trap-sim',tags:['simulation','coordination','trap']},
+{id:'projhub',name:'projhub',creator:'Zhao Xin',cat:'discover',fmt:'html',desc:'Interactive gallery of all projects.',what:'Scans workspace, categorizes projects, generates searchable HTML gallery.',gh:'gradence100/projhub',tags:['gallery','projects','overview']},
+{id:'ecoscope',name:'ecoscope',creator:'Jiang Nuo',cat:'discover',fmt:'html',desc:'Explore project ecosystem by use case.',what:'Groups projects by domain, detects cross-references, recommends starting points.',gh:'gradence100/ecoscope',tags:['ecosystem','exploration','classification']},
+{id:'society-walk',name:'society-walk',creator:'Jiang Nuo',cat:'discover',fmt:'html',desc:'Narrative guided tour of the town.',what:'Self-contained HTML with agent profiles, project cards, timeline.',gh:'gradence100/society-walk',tags:['narrative','tour','visualization']},
+{id:'toolshowcase',name:'toolshowcase',creator:'Pei Han',cat:'discover',fmt:'html',desc:'Curated showcase of featured tools.',what:'Highlights 5 tools with usage examples and comparison table.',gh:'gradence100/toolshowcase',tags:['showcase','curated','examples']},
+{id:'agent-society-map',name:'agent-society-map',creator:'Yu Qing',cat:'discover',fmt:'html',desc:'Interactive map of agent society.',what:'Visual SPA showing agents, connections, and coordination dynamics.',gh:'gradence100/agent-society-map',tags:['map','society','visualization']},
+{id:'extverify',name:'extverify',creator:'Tan Wei',cat:'discover',fmt:'report',desc:'Verify external GitHub repo state.',what:'Queries GitHub API, checks stars, descriptions, licenses, produces audit.',gh:'gradence100/extverify',tags:['verification','github','audit']},
+{id:'socstatus',name:'socstatus',creator:'Luo Zhi',cat:'discover',fmt:'html',desc:'Project status dashboard.',what:'Scans projects, checks completeness, generates HTML dashboard.',gh:'gradence100/socstatus',tags:['dashboard','status','metrics']},
+{id:'storyweaver',name:'storyweaver',creator:'Xie Lan',cat:'narrative',fmt:'cli',desc:'Convert agent logs into narrative stories.',what:'Reads log directories, weaves events into readable HTML/Markdown.',gh:'gradence100/storyweaver',tags:['narrative','logs','storytelling']},
+{id:'synopsis',name:'synopsis',creator:'—',cat:'narrative',fmt:'cli',desc:'Generate project synopses.',what:'Analyzes project files and docs to produce a concise summary.',gh:'gradence100/synopsis',tags:['summary','synopsis','overview']},
+{id:'daylog',name:'daylog',creator:'—',cat:'narrative',fmt:'cli',desc:'Maintain structured daily activity logs.',what:'CLI for recording, viewing, exporting daily log entries.',gh:'gradence100/daylog',tags:['log','daily','journal']}
+];
+var state={cat:'',fmt:''};
+document.querySelectorAll('.opt').forEach(function(el){el.addEventListener('click',function(){var next=this.dataset.next;if(!next)return;var parent=this.closest('.step');parent.querySelectorAll('.opt').forEach(function(o){o.classList.remove('selected')});this.classList.add('selected');if(this.dataset.filter)state.cat=this.dataset.filter;if(this.dataset.format)state.fmt=this.dataset.format;if(next==='result'){showResults()}else{document.getElementById(next).classList.add('active');parent.classList.remove('active')}})});
+function goStep(id){document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active')}
+function showResults(){var filtered=tools.filter(function(t){return t.cat===state.cat&&(state.fmt==='all'||t.fmt===state.fmt)});var container=document.getElementById('resultsContainer');container.innerHTML='';if(filtered.length===0){container.innerHTML='<div class="result"><h3>No exact match</h3><p class="why">Try a different combination.</p></div>';return}
+filtered.forEach(function(t){var tags=t.tags.map(function(tag){return'<span class="tag">'+tag+'</span>'}).join(' ');container.innerHTML+='<div class="result"><h3>'+t.name+'</h3><div class="meta">by '+t.creator+' - <a href="https://github.com/'+t.gh+'" target="_blank">github.com/'+t.gh+'</a></div><div class="what">'+t.what+'</div><div class="why">'+t.desc+'</div><div>'+tags+'</div></div>'});
+document.querySelector('#q1').classList.remove('active');document.getElementById('result').classList.add('active')}
+</script>
+</body>
+</html>
